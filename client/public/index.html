@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta
+      name="description"
+      content="Life Organizer - Manage your tasks, diary, habits, and events in one place"
+    />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <title>Life Organizer - Your Personal Life Management App</title>
+    
+    <!-- Favicon and PWA support -->
+    <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
+    
+    <!-- Meta tags for better SEO -->
+    <meta name="keywords" content="life organizer, task manager, diary, habits, events, productivity" />
+    <meta name="author" content="Life Organizer App" />
+    
+    <!-- Open Graph meta tags for social sharing -->
+    <meta property="og:title" content="Life Organizer - Personal Life Management" />
+    <meta property="og:description" content="Organize your life with our comprehensive task manager, diary, habit tracker, and event planner." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%PUBLIC_URL%/logo512.png" />
+    
+    <!-- Prevent FOUC (Flash of Unstyled Content) -->
+    <style>
+      /* Prevent flash of unstyled content */
+      html {
+        visibility: hidden;
+        opacity: 0;
+      }
+      
+      /* Loading spinner for initial page load */
+      .initial-loader {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 9999;
+      }
+      
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f4f6;
+        border-top: 4px solid #3b82f6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* Dark mode support */
+      @media (prefers-color-scheme: dark) {
+        .spinner {
+          border-color: #374151;
+          border-top-color: #60a5fa;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>JavaScript Required</h1>
+        <p>You need to enable JavaScript to run this Life Organizer app.</p>
+        <p>Please enable JavaScript in your browser settings and refresh the page.</p>
+      </div>
+    </noscript>
+    
+    <!-- Initial loading spinner -->
+    <div id="initial-loader" class="initial-loader">
+      <div class="spinner"></div>
+    </div>
+    
+    <!-- React app root -->
+    <div id="root"></div>
+    
+    <!-- Remove initial loader when React loads -->
+    <script>
+      // Show content once DOM is loaded
+      document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+          document.documentElement.style.visibility = 'visible';
+          document.documentElement.style.opacity = '1';
+          
+          // Remove initial loader after a short delay
+          setTimeout(function() {
+            const loader = document.getElementById('initial-loader');
+            if (loader) {
+              loader.style.opacity = '0';
+              setTimeout(() => loader.remove(), 300);
+            }
+          }, 500);
+        }, 100);
+      });
+      
+      // Service Worker registration for PWA capabilities
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('%PUBLIC_URL%/sw.js')
+            .then(function(registration) {
+              console.log('SW registered: ', registration);
+            })
+            .catch(function(registrationError) {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
